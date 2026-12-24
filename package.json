@@ -1,0 +1,14 @@
+{
+  "name": "fingers",
+  "private": true,
+  "type": "module",
+  "description": "Fingers, the family card game, online.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node tests/test_game.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.1"
+  }
+}

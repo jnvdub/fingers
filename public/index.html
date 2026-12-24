@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E6ECFB">
+<title>Fingers</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232B46D4'/%3E%3Cg fill='%23DDF547'%3E%3Crect x='10' y='26' width='8' height='26' rx='4'/%3E%3Crect x='21' y='16' width='8' height='36' rx='4'/%3E%3Crect x='32' y='11' width='8' height='41' rx='4'/%3E%3Crect x='43' y='19' width='8' height='33' rx='4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="conn" hidden></div>
+<div id="app">
+  <section id="home">
+    <div class="hand5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <h1>Fingers</h1>
+    <p class="sub">Say how many tricks you'll take. Then take exactly that many.</p>
+    <div class="field"><label for="nameIn">Your name</label><input id="nameIn" maxlength="10" autocomplete="given-name" enterkeyhint="go"></div>
+    <div id="joinBox" hidden>
+      <button id="joinLinkBtn" class="btn primary wide" type="button">Join the table</button>
+    </div>
+    <div id="newBox">
+      <button id="newBtn" class="btn primary wide" type="button">Start a table</button>
+      <div class="or"><label for="codeIn">Got a table code?</label>
+        <span class="row"><input id="codeIn" maxlength="4" autocapitalize="characters" autocomplete="off" spellcheck="false"><button id="joinBtn" class="btn" type="button">Join</button></span></div>
+    </div>
+    <ul class="rules">
+      <li>Follow suit if you can. Trump only when you're out of the suit that was led.</li>
+      <li>If you can beat the card that's winning, you have to.</li>
+      <li>No leading trump until a trump card has been played.</li>
+      <li>Hit your bid exactly: 30 plus 10 per trick. Miss it: minus 10 for each trick you were off.</li>
+      <li>The dealer calls trump before looking at their cards.</li>
+    </ul>
+  </section>
+
+  <section id="lobby" hidden>
+    <p class="kicker">Table code</p>
+    <div class="codeBig" id="lobbyCode"></div>
+    <p class="plain" style="border:0;padding:0">Send the link to everyone who's playing. They open it, type a name and they're in.</p>
+    <div class="share"><button id="shareBtn" class="btn primary" type="button">Share the link</button><button id="copyBtn" class="btn" type="button">Copy the link</button></div>
+    <p class="kicker">At the table</p>
+    <div class="people" id="people"></div>
+    <div class="field"><label for="seats">Seats</label>
+      <select id="seats"><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></div>
+    <div class="field"><label for="length">Game length</label>
+      <select id="length"><option value="quick">Quick (5 hands)</option><option value="odd">Odd hands only</option><option value="even">Even hands only</option><option value="full">Full game</option></select></div>
+    <p class="plain" id="lobbyNote"></p>
+    <button id="startBtn" class="btn primary wide" type="button">Deal the cards</button>
+    <p class="plain" id="lobbyWait" style="margin-top:16px" hidden></p>
+  </section>
+
+  <section id="game" hidden>
+    <div class="bar"><span id="handInfo"></span><span id="trumpInfo"></span><button id="scoreBtn" class="btn small" type="button">Scores</button></div>
+    <div id="tableWrap"><div id="table">
+      <div id="mark" aria-hidden="true"></div>
+      <svg id="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45.5"/><g id="arrows"></g></svg>
+      <div id="dealerTok" class="tok dealerTok" hidden>D</div>
+      <div id="leadTok" class="tok leadTok" hidden>1st</div>
+      <div id="seats2"></div>
+      <div id="trick"></div>
+      <div id="stage"></div>
+      <div id="count" hidden></div>
+    </div></div>
+    <div id="msg" aria-live="polite"></div>
+    <div id="tray"><div id="hand"></div></div>
+  </section>
+</div>
+<div id="overlay" hidden><div id="sheet"></div></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
