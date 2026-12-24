@@ -1,6 +1,6 @@
 # Fingers online: status
 
-Last updated: 2026-11-29 (session 1 of the online build)
+Last updated: 2026-12-24 (code pushed to GitHub; logic tests re-run, 400 games pass)
 
 ## Built and tested
 
@@ -18,7 +18,8 @@ Last updated: 2026-11-29 (session 1 of the online build)
 
 ## Not done yet
 
-- Not deployed. It has only run in Cloudflare's local runtime on the build machine.
+- Not deployed. The code is on GitHub (https://github.com/jnvdub/fingers, private, branch `main`) but not connected
+  to Cloudflare yet. It has only run in Cloudflare's local runtime on the build machine.
 - Shake to show your bid is written but has never run on a real phone.
 - Only the Classic style. Highest-bidder trump, wild cards and jokers are not built.
 - Phone layout with 6 or 7 players is crowded.
@@ -26,8 +27,8 @@ Last updated: 2026-11-29 (session 1 of the online build)
 
 ## Next steps
 
-1. J creates an empty private GitHub repo named `fingers`.
-2. Claude pushes this folder to it.
+1. DONE 2026-12-24: J created the private repo https://github.com/jnvdub/fingers.
+2. DONE 2026-12-24: Claude pushed this folder to it (branch `main`).
 3. J makes a free Cloudflare account and connects the repo (Workers & Pages, import the repository, Save and Deploy).
 4. Test on real phones with family: joining, shake, a full game.
 5. Phone layout pass for 6 and 7 players.
